@@ -1,0 +1,12 @@
+name = "two_geodesics_lean"
+version = "0.1.0"
+defaultTargets = ["TwoGeodesics"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "TwoGeodesics"
+globs = ["TwoGeodesics.+"]

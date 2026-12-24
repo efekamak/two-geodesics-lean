@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this counterexample or its formal proof, please cite it as below."
+title: "two-geodesics-lean: two shortest paths do not always halve a planar graph"
+authors:
+  - alias: efekamak
+date-released: 2026-12-24
+version: 1.0.0
+repository-code: "https://github.com/efekamak/two-geodesics-lean"
+license: Apache-2.0
+keywords:
+  - planar graphs
+  - balanced separators
+  - shortest paths
+  - path separability
+  - Lean 4
+  - Mathlib
+  - formal verification

@@ -1,0 +1,24 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the graph files against the Lean data
+        run: |
+          python3 scripts/check_graph.py
+          python3 scripts/make_lean_data.py --check
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--log-level=info"
+      - name: Fail on sorry, axiom or native_decide
+        run: |
+          if grep -rnwE "sorry|axiom|native_decide" TwoGeodesics/; then echo "found one"; exit 1; fi
+      - name: Print axioms
+        run: lake env lean TwoGeodesics/Axioms.lean
